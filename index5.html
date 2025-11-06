@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="cupcake">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İngilizce Öğrenme Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.4.19/dist/full.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-base-200 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <div class="navbar bg-base-100 rounded-box shadow-lg mb-6">
+            <div class="flex-1">
+                <a class="btn btn-ghost text-2xl">🎓 İngilizce Öğrenme Pro</a>
+            </div>
+            <div class="flex-none gap-2">
+                <div class="dropdown dropdown-end">
+                    <label tabindex="0" class="btn btn-ghost">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                        </svg>
+                        Tema
+                    </label>
+                    <ul tabindex="0" class="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-52 mt-4">
+                        <li><a onclick="changeTheme('cupcake')">🧁 Cupcake</a></li>
+                        <li><a onclick="changeTheme('dark')">🌙 Dark</a></li>
+                        <li><a onclick="changeTheme('forest')">🌲 Forest</a></li>
+                        <li><a onclick="changeTheme('aqua')">💧 Aqua</a></li>
+                        <li><a onclick="changeTheme('synthwave')">🌆 Synthwave</a></li>
+                        <li><a onclick="changeTheme('valentine')">💝 Valentine</a></li>
+                    </ul>
+                </div>
+                <button class="btn btn-circle btn-ghost" onclick="showSettings()">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-1 space-y-6">
+                <div class="card bg-base-100 shadow-xl">
+                    <div class="card-body">
+                        <h2 class="card-title text-center justify-center mb-4">📊 İstatistikler</h2>
+                        <div class="stats stats-vertical shadow">
+                            <div class="stat">
+                                <div class="stat-figure text-success">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-8 h-8 stroke-current">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <div class="stat-title">Doğru</div>
+                                <div class="stat-value text-success" id="correct">0</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-figure text-error">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-8 h-8 stroke-current">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                    </svg>
+                                </div>
+                                <div class="stat-title">Yanlış</div>
+                                <div class="stat-value text-error" id="wrong">0</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-figure text-primary">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-8 h-8 stroke-current">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div class="stat-title">Skor</div>
+                                <div class="stat-value text-primary" id="score">0</div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="text-sm opacity-70 mb-1">Başarı Oranı</div>
+                            <progress class="progress progress-success w-full" value="0" max="100" id="successRate"></progress>
+                            <div class="text-center mt-1 font-bold" id="successPercent">0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card bg-base-100 shadow-xl">
+                    <div class="card-body">
+                        <h2 class="card-title">⚙️ Ayarlar</h2>
+                        
+                        <div class="form-control">
+                            <label class="label cursor-pointer">
+                                <span class="label-text">Oyun Modu</span>
+                            </label>
+                            <select class="select select-bordered w-full" id="gameMode" onchange="changeMo()">
+                                <option value="tr-en">Türkçe → İngilizce</option>
+                                <option value="en-tr">İngilizce → Türkçe</option>
+                                <option value="mixed">Karışık</option>
+                            </select>
+                        </div>
+
+                        <div class="form-control mt-4">
+                            <label class="label cursor-pointer">
+                                <span class="label-text">Zorluk</span>
+                            </label>
+                            <select class="select select-bordered w-full" id="difficulty" onchange="changeDifficulty()">
+                                <option value="easy">Kolay (4 seçenek)</option>
+                                <option value="medium">Orta (6 seçenek)</option>
+                                <option value="hard">Zor (8 seçenek)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-control mt-4">
+                            <label class="label cursor-pointer">
+                                <span class="label-text">Kategori</span>
+                            </label>
+                            <select class="select select-bordered w-full" id="category" onchange="changeCategory()">
+                                <option value="all">Tümü</option>
+                                <optgroup label="Mevcut Kategoriler">
+                                    <option value="basic">Temel Kelimeler</option>
+                                    <option value="animals">Hayvanlar</option>
+                                    <option value="food">Yiyecek & İçecek</option>
+                                    <option value="colors">Renkler</option>
+                                    <option value="numbers">Sayılar</option>
+                                    <option value="family">Aile</option>
+                                    <option value="body">Vücut</option>
+                                    <option value="nature">Doğa</option>
+                                </optgroup>
+                                <optgroup label="Yeni Eklenenler">
+                                    <option value="General">General</option>
+                                    <option value="CommonUsage">Common Usage</option>
+                                    <option value="Technical">Technical</option>
+                                    <option value="Agriculture">Agriculture</option>
+                                    <option value="Informatics">Informatics</option>
+                                    <option value="Computer">Computer</option>
+                                    <option value="Photography">Photography</option>
+                                    <option value="Biology">Biology</option>
+                                    <option value="Linguistics">Linguistics</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="form-control mt-4">
+                            <label class="label cursor-pointer">
+                                <span class="label-text">Ses Efektleri</span>
+                                <input type="checkbox" class="toggle toggle-success" id="soundToggle" checked>
+                            </label>
+                        </div>
+
+                        <button class="btn btn-error btn-block mt-4" onclick="resetStats()">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            Sıfırla
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card bg-gradient-to-r from-orange-500 to-yellow-500 text-white shadow-xl">
+                    <div class="card-body items-center text-center">
+                        <h2 class="card-title">🔥 Seri</h2>
+                        <div class="text-5xl font-bold" id="streak">0</div>
+                        <p>Ardışık Doğru</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2">
+                <div class="card bg-base-100 shadow-xl">
+                    <div class="card-body">
+                        <div class="mb-6">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Soru <span id="currentQ">1</span> / <span id="totalQ">10</span></span>
+                                <span>Süre: <span id="timer">30</span>s</span>
+                            </div>
+                            <progress class="progress progress-primary w-full" value="10" max="100" id="questionProgress"></progress>
+                        </div>
+
+                        <div class="text-center mb-8">
+                            <div class="badge badge-outline badge-lg mb-4" id="modeDisplay">Türkçe → İngilizce</div>
+                            <h2 class="text-xl font-semibold mb-4" id="questionLabel">Aşağıdaki kelimenin İngilizce karşılığını seçin:</h2>
+                            <div class="bg-gradient-to-r from-primary to-secondary text-white p-8 rounded-box shadow-lg">
+                                <div class="text-5xl font-bold" id="questionWord">-</div>
+                            </div>
+                        </div>
+
+                        <div id="optionsContainer" class="grid grid-cols-2 gap-4 mb-6">
+                            </div>
+
+                        <div id="feedback" class="hidden mb-6">
+                            </div>
+
+                        <div class="flex gap-4 justify-center">
+                            <button class="btn btn-primary btn-wide" id="nextBtn" onclick="nextQuestion()">
+                                Sonraki Soru
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                </svg>
+                            </button>
+                            <button class="btn btn-outline" onclick="skipQuestion()">
+                                Geç
+                            </button>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button class="btn btn-sm btn-ghost" id="hintBtn" onclick="showHint()">
+                                💡 İpucu (-5 puan)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="toast toast-top toast-end" id="achievementToast" style="display: none;">
+                    <div class="alert alert-success">
+                        <span id="achievementText">🏆 Başarı Kazanıldı!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <dialog id="settingsModal" class="modal">
+        <div class="modal-box">
+            <h3 class="font-bold text-lg">📚 Kelime Listesi</h3>
+            <p class="py-4">Toplam <span id="totalWords">0</span> kelime yüklü</p>
+            <div class="modal-action">
+                <form method="dialog">
+                    <button class="btn">Kapat</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+        // GÜNCELLENMİŞ VE TEMİZLENMİŞ KELİME VERİTABANI
+        const wordDatabase = {
+            basic: [
+                { turkish: "elma", english: "apple" },
+                { turkish: "kitap", english: "book" },
+                { turkish: "araba", english: "car" },
+                { turkish: "ev", english: "house" },
+                { turkish: "su", english: "water" },
+                { turkish: "masa", english: "table" },
+                { turkish: "sandalye", english: "chair" },
+                { turkish: "kalem", english: "pen" },
+                { turkish: "defter", english: "notebook" },
+                { turkish: "kapı", english: "door" },
+                { turkish: "pencere", english: "window" },
+                { turkish: "telefon", english: "phone" },
+                { turkish: "bilgisayar", english: "computer" },
+                { turkish: "okul", english: "school" },
+                { turkish: "çanta", english: "bag" }
+            ],
+            animals: [
+                { turkish: "kedi", english: "cat" },
+                { turkish: "köpek", english: "dog" },
+                { turkish: "kuş", english: "bird" },
+                { turkish: "balık", english: "fish" },
+                { turkish: "fil", english: "elephant" },
+                { turkish: "aslan", english: "lion" },
+                { turkish: "kaplan", english: "tiger" },
+                { turkish: "ayı", english: "bear" },
+                { turkish: "tavşan", english: "rabbit" },
+                { turkish: "fare", english: "mouse" },
+                { turkish: "at", english: "horse" },
+                { turkish: "inek", english: "cow" },
+                { turkish: "koyun", english: "sheep" },
+                { turkish: "maymun", english: "monkey" },
+                { turkish: "yılan", english: "snake" }
+            ],
+            food: [
+                { turkish: "ekmek", english: "bread" },
+                { turkish: "süt", english: "milk" },
+                { turkish: "yumurta", english: "egg" },
+                { turkish: "peynir", english: "cheese" },
+                { turkish: "et", english: "meat" },
+                { turkish: "tavuk", english: "chicken" },
+                { turkish: "sebze", english: "vegetable" },
+                { turkish: "meyve", english: "fruit" },
+                { turkish: "çay", english: "tea" },
+                { turkish: "kahve", english: "coffee" },
+                { turkish: "şeker", english: "sugar" },
+                { turkish: "tuz", english: "salt" },
+                { turkish: "pirinç", english: "rice" },
+                { turkish: "makarna", english: "pasta" },
+                { turkish: "salata", english: "salad" }
+            ],
+            colors: [
+                { turkish: "kırmızı", english: "red" },
+                { turkish: "mavi", english: "blue" },
+                { turkish: "yeşil", english: "green" },
+                { turkish: "sarı", english: "yellow" },
+                { turkish: "siyah", english: "black" },
+                { turkish: "beyaz", english: "white" },
+                { turkish: "turuncu", english: "orange" },
+                { turkish: "mor", english: "purple" },
+                { turkish: "pembe", english: "pink" },
+                { turkish: "kahverengi", english: "brown" },
+                { turkish: "gri", english: "gray" }
+            ],
+            numbers: [
+                { turkish: "bir", english: "one" },
+                { turkish: "iki", english: "two" },
+                { turkish: "üç", english: "three" },
+                { turkish: "dört", english: "four" },
+                { turkish: "beş", english: "five" },
+                { turkish: "altı", english: "six" },
+                { turkish: "yedi", english: "seven" },
+                { turkish: "sekiz", english: "eight" },
+                { turkish: "dokuz", english: "nine" },
+                { turkish: "on", english: "ten" }
+            ],
+            family: [
+                { turkish: "anne", english: "mother" },
+                { turkish: "baba", english: "father" },
+                { turkish: "kardeş", english: "sibling" },
+                { turkish: "abla", english: "older sister" },
+                { turkish: "ağabey", english: "older brother" },
+                { turkish: "büyükanne", english: "grandmother" },
+                { turkish: "büyükbaba", english: "grandfather" },
+                { turkish: "amca", english: "uncle" },
+                { turkish: "teyze", english: "aunt" },
+                { turkish: "kuzen", english: "cousin" }
+            ],
+            body: [
+                { turkish: "baş", english: "head" },
+                { turkish: "göz", english: "eye" },
+                { turkish: "kulak", english: "ear" },
+                { turkish: "burun", english: "nose" },
+                { turkish: "ağız", english: "mouth" },
+                { turkish: "el", english: "hand" },
+                { turkish: "ayak", english: "foot" },
+                { turkish: "bacak", english: "leg" },
+                { turkish: "kol", english: "arm" },
+                { turkish: "parmak", english: "finger" }
+            ],
+            nature: [
+                { turkish: "güneş", english: "sun" },
+                { turkish: "ay", english: "moon" },
+                { turkish: "yıldız", english: "star" },
+                { turkish: "ağaç", english: "tree" },
+                { turkish: "çiçek", english: "flower" },
+                { turkish: "göl", english: "lake" },
+                { turkish: "deniz", english: "sea" },
+                { turkish: "dağ", english: "mountain" },
+                { turkish: "nehir", english: "river" },
+                { turkish: "bulut", english: "cloud" },
+                { turkish: "yağmur", english: "rain" },
+                { turkish: "kar", english: "snow" },
+                { turkish: "rüzgar", english: "wind" }
+            ],
+            // BURADAN İTİBAREN YENİ EKLENEN KATEGORİLER
+            General: [
+                { english: "10-point", turkish: "on üzerinden dokuz" },
+                { english: "10-point", turkish: "10 üzerinden dokuz" },
+                { english: "10-point", turkish: "10'luk nümerik derecelendirme ölçeği" },
+                { english: "10th", turkish: "onuncu" },
+                { english: "2", turkish: "iki" },
+                { english: "1st", turkish: "birinci" },
+                { english: "2nd", turkish: "ikinci" },
+                { english: "3rd", turkish: "üçüncü" },
+                { english: "3-D", turkish: "üçboyutlu" },
+                { english: "4-D", turkish: "dört boyut" },
+                { english: "4th", turkish: "dördüncü" },
+                { english: "5th", turkish: "beşinci" },
+                { english: "6th", turkish: "altıncı" },
+                { english: "7th", turkish: "yedinci" },
+                { english: "8th", turkish: "sekizinci" },
+                { english: "9th", turkish: "dokuzuncu" },
+                { english: "a", turkish: "belirli bir tür veya nitelikteki" },
+                { english: "a", turkish: "en yüksek not" },
+                { english: "a", turkish: "ingiliz alfabesinin birinci harfi" },
+                { english: "a", turkish: "bir" },
+                { english: "a", turkish: "en iyi kaliteyi simgeleyen harf" },
+                { english: "a", turkish: "(herhangi) bir" }
+            ],
+            CommonUsage: [
+                { english: "first", turkish: "birinci" },
+                { english: "first", turkish: "ilk" },
+                { english: "first", turkish: "önce" }
+            ],
+            Technical: [
+                { english: "first", turkish: "ön" },
+                { english: "12-point", turkish: "12'lik vida ucu" },
+                { english: "12-point", turkish: "12'lik vida" },
+                { english: "12-point", turkish: "12'lik vida başı" },
+                { english: "5-point", turkish: "beşli likert ölçeği" },
+                { english: "a", turkish: "argonun simgesi" },
+                { english: "a", turkish: "amperin simgesi" },
+                { english: "a", turkish: "atom ağırlığı" }
+            ],
+            Agriculture: [
+                { english: "2,4,5-t", turkish: "özellikle yabani otları öldürmekte kullanılan açık renkli ve suda çözünmeyen katı bir madde" },
+                { english: "5-T", turkish: "özellikle yabani otları öldürmekte kullanılan açık renkli ve suda çözünmeyen katı bir madde" }
+            ],
+            Informatics: [
+                { english: "2D", turkish: "karekod" }
+            ],
+            Computer: [
+                { english: "3D", turkish: "3-b" },
+                { english: "2nd", turkish: "ikinci" },
+                { english: "3-D", turkish: "3 boyut" },
+                { english: "3-D", turkish: "3-boyut" },
+                { english: "3-D", turkish: "3-b" },
+                { english: "3-D", turkish: "3 boyutlu" },
+                { english: "5-point", turkish: "5-nokta yıldız" }
+            ],
+            Photography: [
+                { english: "3D", turkish: "üç boyut" },
+                { english: "3D", turkish: "üç boyutlu" }
+            ],
+            Biology: [
+                { english: "a", turkish: "a kan grubu" }
+            ],
+            Linguistics: [
+                { english: "a", turkish: "miktar belirtir" }
+            ]
+        };
+
+        let gameState = {
+            mode: 'tr-en',
+            difficulty: 'easy',
+            category: 'all',
+            currentWord: null,
+            options: [],
+            correctCount: 0,
+            wrongCount: 0,
+            streak: 0,
+            maxStreak: 0,
+            score: 0, // Skor için eklendi
+            answered: false,
+            soundEnabled: true,
+            currentQuestion: 1,
+            totalQuestions: 10,
+            timer: 30,
+            timerInterval: null,
+            usedWords: []
+        };
+        
+        // ⚡️ Verimlilik: AudioContext'i bir kez oluştur
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function getAllWords() {
+            if (gameState.category === 'all') {
+                return Object.values(wordDatabase).flat();
+            }
+            return wordDatabase[gameState.category] || [];
+        }
+
+        function shuffle(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function playSound(type) {
+            if (!gameState.soundEnabled || !audioCtx) return;
+            
+            // Mevcut context'i kullan
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            if (type === 'correct') {
+                oscillator.frequency.value = 800;
+                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+                oscillator.start(audioCtx.currentTime);
+                oscillator.stop(audioCtx.currentTime + 0.5);
+            } else if (type === 'wrong') {
+                oscillator.frequency.value = 200;
+                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                oscillator.start(audioCtx.currentTime);
+                oscillator.stop(audioCtx.currentTime + 0.3);
+            }
+        }
+
+        function showAchievement(text) {
+            const toast = document.getElementById('achievementToast');
+            document.getElementById('achievementText').textContent = text;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        function generateQuestion() {
+            gameState.answered = false;
+            document.getElementById('feedback').classList.add('hidden');
+            document.getElementById('hintBtn').style.display = 'block';
+            
+            clearInterval(gameState.timerInterval);
+            gameState.timer = 30;
+            startTimer();
+            
+            const allWords = getAllWords();
+            // Kategoriye ait kelime yoksa veya azsa uyarı ver
+            if (allWords.length === 0) {
+                 document.getElementById('questionWord').textContent = "Bu kategoride kelime yok!";
+                 document.getElementById('optionsContainer').innerHTML = '';
+                 return;
+            }
+            
+            const availableWords = allWords.filter(w => !gameState.usedWords.includes(w));
+            
+            if (availableWords.length === 0) {
+                gameState.usedWords = [];
+            }
+            
+            const shuffledWords = shuffle(availableWords.length > 0 ? availableWords : allWords);
+            gameState.currentWord = shuffledWords[0];
+            gameState.usedWords.push(gameState.currentWord);
+            
+            let currentMode = gameState.mode;
+            if (gameState.mode === 'mixed') {
+                currentMode = Math.random() > 0.5 ? 'tr-en' : 'en-tr';
+            }
+            
+            let question, correctAnswer;
+            if (currentMode === 'tr-en') {
+                question = gameState.currentWord.turkish;
+                correctAnswer = gameState.currentWord.english;
+                document.getElementById('questionLabel').textContent = 'Aşağıdaki kelimenin İngilizce karşılığını seçin:';
+                document.getElementById('modeDisplay').textContent = 'Türkçe → İngilizce';
+            } else {
+                question = gameState.currentWord.english;
+                correctAnswer = gameState.currentWord.turkish;
+                document.getElementById('questionLabel').textContent = 'Select the Turkish equivalent of the word below:';
+                document.getElementById('modeDisplay').textContent = 'English → Türkçe';
+            }
+            
+            const optionsCount = gameState.difficulty === 'easy' ? 4 : gameState.difficulty === 'medium' ? 6 : 8;
+            gameState.options = [correctAnswer];
+            
+            // Diğer seçenekleri bulurken doğru cevabı ve soruyu dışarıda bırak
+            const otherWords = shuffle(allWords.filter(w => w.english !== gameState.currentWord.english && w.turkish !== gameState.currentWord.turkish))
+                                .slice(0, optionsCount - 1);
+            
+            otherWords.forEach(w => {
+                gameState.options.push(currentMode === 'tr-en' ? w.english : w.turkish);
+            });
+
+            // Eğer yeterli 'otherWords' bulunamazsa (kelime havuzu çok küçükse), seçenekleri doldur
+            while (gameState.options.length < optionsCount) {
+                // Bu döngü, kelime havuzunun seçenek sayısından az olduğu nadir durumları ele alır
+                // Rastgele bir kelime ekle (tekrarlanabilir, ancak daha iyi bir UX için)
+                const randomWord = shuffledWords[Math.floor(Math.random() * shuffledWords.length)];
+                const randomOption = currentMode === 'tr-en' ? randomWord.english : randomWord.turkish;
+                if (!gameState.options.includes(randomOption)) {
+                     gameState.options.push(randomOption);
+                }
+                // Güvenlik çıkışı
+                if (gameState.options.length === shuffledWords.length) break;
+            }
+
+            gameState.options = shuffle(gameState.options);
+
+            document.getElementById('questionWord').textContent = question;
+            
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+            container.className = `grid gap-4 mb-6 ${optionsCount <= 4 ? 'grid-cols-2' : 'grid-cols-2 md:grid-cols-3'}`;
+            
+            gameState.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-lg btn-outline hover:btn-primary transition-all duration-200';
+                btn.textContent = option;
+                btn.onclick = () => checkAnswer(option, btn);
+                container.appendChild(btn);
+            });
+            
+            updateProgress();
+        }
+
+        function startTimer() {
+            document.getElementById('timer').textContent = gameState.timer;
+            gameState.timerInterval = setInterval(() => {
+                gameState.timer--;
+                document.getElementById('timer').textContent = gameState.timer;
+                
+                if (gameState.timer <= 0) {
+                    clearInterval(gameState.timerInterval);
+                    if (!gameState.answered) {
+                        skipQuestion(); // handleFailure(true) çağıracak
+                    }
+                }
+            }, 1000);
+        }
+
+        // 🧹 Kod Temizliği: handleFailure (DRY prensibi)
+        function handleFailure(isSkip = false) {
+            if (gameState.answered) return;
+            gameState.answered = true;
+            clearInterval(gameState.timerInterval);
+
+            gameState.wrongCount++;
+            gameState.streak = 0;
+
+            const feedback = document.getElementById('feedback');
+            // Mod tespiti için daha güvenli yol
+            const currentMode = document.getElementById('modeDisplay').textContent.includes('English') ? 'en-tr' : 'tr-en';
+            const correctAnswer = currentMode === 'tr-en' ? gameState.currentWord.english : gameState.currentWord.turkish;
+
+            if (isSkip) {
+                feedback.innerHTML = `<div class="alert alert-warning"><span>⏭️ Geçildi! Doğru cevap: <strong>${correctAnswer}</strong></span></div>`;
+            } else {
+                playSound('wrong');
+                feedback.innerHTML = `<div class="alert alert-error"><span>❌ Yanlış! Doğru cevap: <strong>${correctAnswer}</strong></span></div>`;
+            }
+            feedback.classList.remove('hidden');
+
+            const allButtons = document.querySelectorAll('#optionsContainer button');
+            allButtons.forEach(button => {
+                button.disabled = true;
+                if (button.textContent === correctAnswer) {
+                    button.classList.remove('btn-outline');
+                    button.classList.add('btn-success');
+                }
+            });
+
+            updateStats();
+            gameState.currentQuestion++;
+
+            if (gameState.currentQuestion > gameState.totalQuestions) {
+                setTimeout(showResults, 2000);
+            }
+        }
+
+        function checkAnswer(selected, btn) {
+            if (gameState.answered) return;
+
+            const currentMode = document.getElementById('modeDisplay').textContent.includes('English') ? 'en-tr' : 'tr-en';
+            const correctAnswer = currentMode === 'tr-en' ? gameState.currentWord.english : gameState.currentWord.turkish;
+
+            if (selected === correctAnswer) {
+                gameState.answered = true;
+                clearInterval(gameState.timerInterval);
+
+                gameState.correctCount++;
+                gameState.streak++;
+                
+                if (gameState.streak > gameState.maxStreak) {
+                    gameState.maxStreak = gameState.streak;
+                }
+                
+                const bonusPoints = Math.floor(gameState.timer / 3);
+                const totalPoints = 10 + bonusPoints;
+                gameState.score += totalPoints; // 🐛 Hata Düzeltmesi: Skoru kaydet
+                
+                playSound('correct');
+                const feedback = document.getElementById('feedback');
+                feedback.innerHTML = `<div class="alert alert-success"><span>🎉 Mükemmel! +${totalPoints} puan (Hız bonusu: +${bonusPoints})</span></div>`;
+                feedback.classList.remove('hidden');
+
+                if (gameState.streak === 5) {
+                    showAchievement('🔥 5 Seri! Harikasın!');
+                } else if (gameState.streak === 10) {
+                    showAchievement('⭐ 10 Seri! İnanılmaz!');
+                }
+
+                // Butonları devre dışı bırak
+                const allButtons = document.querySelectorAll('#optionsContainer button');
+                allButtons.forEach(button => {
+                    button.disabled = true;
+                    if (button.textContent === correctAnswer) {
+                        button.classList.remove('btn-outline');
+                        button.classList.add('btn-success');
+                    }
+                });
+                
+                updateStats();
+                gameState.currentQuestion++;
+                if (gameState.currentQuestion > gameState.totalQuestions) {
+                    setTimeout(showResults, 2000);
+                }
+
+            } else {
+                // Yanlış cevap
+                handleFailure(false);
+                // Yanlış seçilen butonu ayrıca işaretle
+                btn.classList.remove('btn-outline');
+                btn.classList.add('btn-error');
+            }
+        }
+
+        function skipQuestion() {
+            handleFailure(true);
+        }
+
+        function showHint() {
+            if (gameState.answered) return;
+            
+            const currentMode = document.getElementById('modeDisplay').textContent.includes('English') ? 'en-tr' : 'tr-en';
+            const correctAnswer = currentMode === 'tr-en' ? gameState.currentWord.english : gameState.currentWord.turkish;
+            
+            const allButtons = document.querySelectorAll('#optionsContainer button:not(:disabled)');
+            let wrongButtons = [];
+            allButtons.forEach(button => {
+                if (button.textContent !== correctAnswer) {
+                    wrongButtons.push(button);
+                }
+            });
+            
+            // Kaç seçenek silinecek (zorluğa göre)
+            let removeCount = 0;
+            const optionsCount = gameState.options.length;
+            if (optionsCount === 4) removeCount = 1; // Kolayda 1 yanlış sil
+            if (optionsCount === 6) removeCount = 2; // Ortada 2 yanlış sil
+            if (optionsCount === 8) removeCount = 3; // Zorda 3 yanlış sil
+            
+            wrongButtons = shuffle(wrongButtons);
+            
+            for(let i = 0; i < removeCount && i < wrongButtons.length; i++) {
+                wrongButtons[i].disabled = true;
+                wrongButtons[i].classList.add('btn-disabled', 'opacity-30');
+            }
+            
+            // Skordan 5 puan düş (ancak eksiye düşmesin)
+            gameState.score = Math.max(0, gameState.score - 5);
+            updateStats();
+            
+            document.getElementById('hintBtn').style.display = 'none';
+        }
+
+        function showResults() {
+            const modal = document.createElement('dialog');
+            modal.className = 'modal modal-open';
+            
+            const totalPlayed = gameState.correctCount + gameState.wrongCount;
+            const successRate = totalPlayed > 0 ? 
+                Math.round((gameState.correctCount / totalPlayed) * 100) : 0;
+            
+            let resultMessage = '';
+            let resultEmoji = '';
+            
+            if (successRate >= 90) {
+                resultMessage = 'Mükemmel!';
+                resultEmoji = '🏆';
+            } else if (successRate >= 70) {
+                resultMessage = 'Harika!';
+                resultEmoji = '⭐';
+            } else if (successRate >= 50) {
+                resultMessage = 'İyi!';
+                resultEmoji = '👍';
+            } else {
+                resultMessage = 'Pratik yapmalısın!';
+                resultEmoji = '💪';
+            }
+            
+            modal.innerHTML = `
+                <div class="modal-box max-w-2xl">
+                    <h3 class="font-bold text-3xl text-center mb-6">${resultEmoji} ${resultMessage}</h3>
+                    
+                    <div class="stats stats-vertical lg:stats-horizontal shadow w-full mb-6">
+                        <div class="stat">
+                            <div class="stat-title">Toplam Skor</div>
+                            <div class="stat-value text-secondary">${gameState.score}</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-title">Doğru</div>
+                            <div class="stat-value text-success">${gameState.correctCount}</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-title">Yanlış</div>
+                            <div class="stat-value text-error">${gameState.wrongCount}</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-title">Başarı</div>
+                            <div class="stat-value text-primary">${successRate}%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="stroke-current shrink-0 w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>En uzun seriniz: <strong>${gameState.maxStreak}</strong> ardışık doğru!</span>
+                    </div>
+                    
+                    <div class="modal-action">
+                        <button class="btn btn-primary" onclick="restartGame()">🔄 Tekrar Oyna</button>
+                        <button class="btn btn-outline" onclick="location.reload()">🏠 Ana Sayfa</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        function restartGame() {
+            gameState.correctCount = 0;
+            gameState.wrongCount = 0;
+            gameState.streak = 0;
+            gameState.score = 0; // Skoru sıfırla
+            gameState.currentQuestion = 1;
+            gameState.usedWords = [];
+            // maxStreak sıfırlanmamalı, oturumun rekoru olarak kalabilir.
+            
+            document.querySelectorAll('.modal').forEach(m => m.remove());
+            updateStats();
+            generateQuestion();
+        }
+
+        function updateStats() {
+            document.getElementById('correct').textContent = gameState.correctCount;
+            document.getElementById('wrong').textContent = gameState.wrongCount;
+            document.getElementById('score').textContent = gameState.score; // 🐛 Düzeltme: Doğrudan skoru oku
+            document.getElementById('streak').textContent = gameState.streak;
+            
+            const total = gameState.correctCount + gameState.wrongCount;
+            const successRate = total > 0 ? Math.round((gameState.correctCount / total) * 100) : 0;
+            
+            document.getElementById('successRate').value = successRate;
+            document.getElementById('successPercent').textContent = successRate + '%';
+        }
+
+        function updateProgress() {
+            document.getElementById('currentQ').textContent = gameState.currentQuestion;
+            document.getElementById('totalQ').textContent = gameState.totalQuestions;
+            
+            const progress = (gameState.currentQuestion / gameState.totalQuestions) * 100;
+            document.getElementById('questionProgress').value = progress;
+        }
+
+        function nextQuestion() {
+            if (!gameState.answered) return;
+            if (gameState.currentQuestion > gameState.totalQuestions) {
+                showResults();
+            } else {
+                generateQuestion();
+            }
+        }
+
+        function changeMo() {
+            gameState.mode = document.getElementById('gameMode').value;
+            restartGame(); // Mod değişince oyunu sıfırla
+        }
+
+        function changeDifficulty() {
+            gameState.difficulty = document.getElementById('difficulty').value;
+            restartGame(); // Zorluk değişince oyunu sıfırla
+        }
+
+        function changeCategory() {
+            gameState.category = document.getElementById('category').value;
+            restartGame(); // Kategori değişince oyunu sıfırla
+        }
+
+        function resetStats() {
+            if (confirm('Tüm istatistikler ve ilerleme sıfırlanacak. Emin misiniz?')) {
+                gameState.correctCount = 0;
+                gameState.wrongCount = 0;
+                gameState.streak = 0;
+                gameState.maxStreak = 0;
+                gameState.score = 0;
+                gameState.currentQuestion = 1;
+                gameState.usedWords = [];
+                updateStats();
+                generateQuestion();
+            }
+        }
+
+        function changeTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+        }
+
+        function showSettings() {
+            document.getElementById('totalWords').textContent = Object.values(wordDatabase).flat().length;
+            document.getElementById('settingsModal').showModal();
+        }
+
+        document.getElementById('soundToggle').addEventListener('change', (e) => {
+            gameState.soundEnabled = e.target.checked;
+        });
+
+        // Initialize
+        generateQuestion();
+        document.getElementById('totalWords').textContent = Object.values(wordDatabase).flat().length;
+    </script>
+</body>
+</html>
